@@ -357,7 +357,7 @@ body {
   background-image: var(--thumb);
   background-size: cover;
   background-position: center;
-  filter: grayscale(100%) contrast(1.15) brightness(0.72);
+  filter: brightness(0.8);
   transition: filter 0.2s ease, transform 0.25s ease;
   z-index: 0;
 }
@@ -378,7 +378,7 @@ body {
 .film-slot:hover .film-frame--link::before,
 .film-frame--link:hover::before,
 .film-frame--link:focus-visible::before {
-  filter: grayscale(65%) contrast(1.2) brightness(0.86);
+  filter: brightness(1);
   transform: scale(1.05);
 }
 
@@ -417,6 +417,19 @@ body {
 
 /* Ektyposi / PDF */
 @media print {
+  /* Override the theme colour variables so text is always dark on white,
+     whichever theme is active on screen */
+  body[data-theme] {
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --text: #000000 !important;
+    --muted: #444444 !important;
+    --border: #000000 !important;
+    --accent: #eeeeee !important;
+    --badge-bg: #000000 !important;
+    --badge-text: #ffffff !important;
+    --text-glow: none !important;
+  }
   body {
     background: #ffffff !important;
     background-image: none !important;

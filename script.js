@@ -14,9 +14,14 @@ if (!window.SiteTheme) {
   document.head.appendChild(themeScript);
 }
 
-// PDF: opens the print / save-as-PDF dialog for the card
-function downloadCardPDF() {
+// PDF: opens the browser's print dialog. The print CSS in style.css hides everything
+// except the profile card, so choosing "Save as PDF" there gives a PDF of the card only.
+function printCard() {
   window.print();
+}
+// Old name kept so any existing onclick="downloadCardPDF()" keeps working
+function downloadCardPDF() {
+  printCard();
 }
 
 // ============================================================

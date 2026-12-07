@@ -2,11 +2,15 @@
 // Load this right after the opening <body> tag on EVERY page (before any content).
 // It owns the whole theme system: applying it, saving it, and carrying it between pages.
 //
-// The chosen theme is saved in three places, each with a timestamp, and the newest one wins:
+// You toggle the theme on the home page; it then stays the same on every other page
+// until you toggle it again on the home page.
+//
+// The choice is saved in up to three places, each with a timestamp, and the newest wins:
 //   1. localStorage          (works when the site is served over http/https)
 //   2. window.name           (survives page changes in the same tab, even on file://)
-//   3. ?theme= in the links  (travels with every click to another page of the site)
-// So the theme stays the way you chose it, on every page, until you toggle it again.
+//   3. ?theme= in the links  (ONLY when opened from a local file:// path, where some
+//                             browsers don't share storage between pages. On a real
+//                             http/https site the URLs stay clean.)
 (function () {
   var THEMES = [
     { id: 'bluehack',   sheetId: 'theme-bluehack',   icon: '\uF120',    emoji: '</>', label: 'Bluehack'   },
@@ -14,6 +18,7 @@
   ];
   var KEY = 'site-theme';
   var RE = /(bluehack|oilpainter)-(\d+)/;
+  var IS_LOCAL_FILE = location.protocol === 'file:';
   var current = 0;
   var stamp = 0;
 
@@ -59,7 +64,7 @@
     var t = THEMES[current];
     var iconEl = document.getElementById('theme-emoji') || document.getElementById('theme-icon');
     if (iconEl) {
-      // Nerd Font glyph if the element has .nf, otherwise 💻 / 🎨 emoji
+      // Nerd Font glyph if the element has .nf, otherwise emoji
       iconEl.textContent = iconEl.classList.contains('nf') ? t.icon : t.emoji;
       if (shouldSpin) triggerSpin(iconEl);
     }
@@ -99,7 +104,7 @@
     saveAll(THEMES[current].id, stamp);
   }
 
-  // ---- carry the theme in internal links (for browsers that don't share storage on file://) ----
+  // ---- file:// only: carry the theme inside internal links ----
   function withTheme(href) {
     var hash = '', query = '';
     var h = href.indexOf('#');
@@ -112,7 +117,7 @@
   }
 
   function decorate(e) {
-    if (!stamp) return; // nothing chosen yet, nothing to carry
+    if (!IS_LOCAL_FILE || !stamp) return; // only needed on file://, and only once a theme was chosen
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href');
@@ -125,6 +130,18 @@
   // ---- start ----
   load(true);
   document.addEventListener('DOMContentLoaded', function () { updateUi(false); });
+
+  // On a real website, tidy any leftover ?theme= out of the address bar
+  // (the choice is already saved, so nothing is lost)
+  if (!IS_LOCAL_FILE) {
+    try {
+      var url = new URL(location.href);
+      if (url.searchParams.has('theme') && window.history && history.replaceState) {
+        url.searchParams.delete('theme');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (e) {}
+  }
 
   // Back/forward button restored an old copy of the page: re-check the saved theme
   window.addEventListener('pageshow', function (e) { if (e.persisted) load(false); });

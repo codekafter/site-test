@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Username — Hacker &amp; Painter</title>
+  <meta name="description" content="Personal site of a programmer and painter: software projects, certifications, sketches, comics, gouache paintings, basslines, poetry and 3D work.">
+  <meta name="theme-color" content="#051126">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Link previews (Facebook, LinkedIn, Slack, Discord, X). Add og:url and og:image
+       with full https:// addresses once the final domain is known. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Username — Hacker &amp; Painter">
+  <meta property="og:description" content="Personal site of a programmer and painter: software projects, certifications, sketches, comics, gouache paintings, basslines, poetry and 3D work.">
+  <meta name="twitter:card" content="summary">
   <!-- Γραμματοσειρές: Hack fallback + Comic Neue / Courier Prime για το oilpainter -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +26,7 @@
   <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
 </head>
 <body data-theme="bluehack">
+  <script src="theme-init.js"></script>
 
   <main class="layout">
     <!-- Αριστερή στήλη -->
@@ -42,7 +52,7 @@
           class="avatar"
         >
         <h1 class="username">@username</h1>
-        <p class="real-name">Το Αληθινό Σου Όνομα</p>
+        <p class="real-name" lang="el">Το Αληθινό Σου Όνομα</p>
         <span class="role-badge">Hacker &amp; Painter</span>
 
         <div class="divider"></div>
@@ -60,8 +70,8 @@
       </div>
 
       <!-- Κουμπί λήψης κάρτας σε PDF -->
-      <button type="button" class="download-btn nav-item" id="download-pdf-btn" onclick="downloadCardPDF()">
-        ↓ Download Card (PDF)
+      <button type="button" class="download-btn nav-item" id="download-pdf-btn" onclick="printCard()" title="Opens the print dialog: choose “Save as PDF” as the destination">
+        ↓ Print / Save Card as PDF
       </button>
 
       <!-- Bio -->

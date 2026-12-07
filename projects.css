@@ -136,7 +136,7 @@ a.theme-circle-btn {
   background-image: var(--thumb);
   background-size: cover;
   background-position: center;
-  filter: grayscale(100%) contrast(1.15) brightness(0.8);
+  /* Full colour at all times; hover only adds a tiny lift */
   transition: filter 0.2s ease, border-color 0.2s ease;
 }
 
@@ -172,7 +172,7 @@ a.theme-circle-btn {
 
 .project-item:not(.is-open) .project-trigger:hover .project-thumb,
 .project-item:not(.is-open) .project-trigger:focus-visible .project-thumb {
-  filter: grayscale(55%) contrast(1.2) brightness(0.95);
+  filter: brightness(1.06);
   border-color: var(--highlight-border);
 }
 
@@ -315,4 +315,3 @@ a.theme-circle-btn {
     width: 100%;
   }
 }
-
