@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Username — Hacker &amp; Painter</title>
+  <!-- Γραμματοσειρές: Hack fallback + Comic Neue / Courier Prime για το oilpainter -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Κοινό layout, responsive & print -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Ξεχωριστά αρχεία θεμάτων -->
+  <link rel="stylesheet" href="oilpainter.css" id="theme-oilpainter" disabled>
+  <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
+</head>
+<body data-theme="bluehack">
+
+  <main class="layout">
+    <!-- Αριστερή στήλη -->
+    <section class="left-column">
+      <!-- Μεγάλος κύκλος toggle θέματος πάνω από την κάρτα + "Hello web nomads!" -->
+      <div class="theme-switch-bar">
+        <button
+          type="button"
+          class="theme-circle-btn nav-item"
+          id="theme-toggle-btn"
+          aria-label="Toggle theme"
+          onclick="cycleTheme()"
+        >
+          <span class="theme-circle" id="theme-emoji" aria-hidden="true">💻</span>
+        </button>
+        <span class="theme-greeting">Hello web nomads!</span>
+      </div>
+
+      <div class="profile-card" id="printable-card">
+        <img
+          src="https://api.dicebear.com/9.x/notionists/svg?seed=HackerPainter"
+          alt="Profile photo"
+          class="avatar"
+        >
+        <h1 class="username">@username</h1>
+        <p class="real-name">Το Αληθινό Σου Όνομα</p>
+        <span class="role-badge">Hacker &amp; Painter</span>
+
+        <div class="divider"></div>
+
+        <ul class="contact-list">
+          <li>
+            <span>📧</span>
+            <a href="mailto:you@example.com">you@example.com</a>
+          </li>
+          <li>
+            <span>🐙</span>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Κουμπί λήψης κάρτας σε PDF -->
+      <button type="button" class="download-btn nav-item" id="download-pdf-btn" onclick="downloadCardPDF()">
+        ↓ Download Card (PDF)
+      </button>
+
+      <!-- Bio -->
+      <p class="bio">
+        Glad you stopped by—this is my digital fiefdom.
+        It's a space where I share a few things about myself simply because I can.
+        I'm a programmer by trade, and while code is an art of its own, traditional art forms are a vital part of my life.
+        Here I showcase some of my creations to spark conversations with kindred spirits and open doors for collaboration.      </p>
+    </section>
+
+    <!-- Δεξιά στήλη: Κάθετη λωρίδα φιλμ με ξετύλιγμα προς τα δεξιά -->
+    <section class="right-column film-strip" aria-label="Filmstrip sections">
+      <!-- DEV -->
+      <div class="film-row nav-item active" tabindex="0">
+        <button type="button" class="film-frame film-frame--main" onclick="toggleRow(this.parentElement)">
+          <span class="film-label">DEV</span>
+        </button>
+        <div class="film-unroll">
+          <div class="film-reel">
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="projects.html" style="--thumb: url('images/projects.jpg')">
+                <span class="film-link-text">projects</span>
+              </a>
+            </div>
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="certification.html" style="--thumb: url('images/certification.jpg')">
+                <span class="film-link-text">certification</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ART -->
+      <div class="film-row nav-item" tabindex="0">
+        <button type="button" class="film-frame film-frame--main" onclick="toggleRow(this.parentElement)">
+          <span class="film-label">ART</span>
+        </button>
+        <div class="film-unroll">
+          <div class="film-reel">
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="sketches.html" style="--thumb: url('images/sketches.jpg')">
+                <span class="film-link-text">sketches</span>
+              </a>
+            </div>
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="comics.html" style="--thumb: url('images/comics.jpg')">
+                <span class="film-link-text">comics</span>
+              </a>
+            </div>
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="gouache.html" style="--thumb: url('images/gouache.jpg')">
+                <span class="film-link-text">gouache</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="film-row nav-item" tabindex="0">
+        <button type="button" class="film-frame film-frame--main" onclick="toggleRow(this.parentElement)">
+          <span class="film-label">MUSIC</span>
+        </button>
+        <div class="film-unroll">
+          <div class="film-reel">
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="basslines.html" style="--thumb: url('images/basslines.jpg')">
+                <span class="film-link-text">basslines</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POETRY -->
+      <div class="film-row nav-item" tabindex="0">
+        <button type="button" class="film-frame film-frame--main" onclick="toggleRow(this.parentElement)">
+          <span class="film-label">POETRY</span>
+        </button>
+        <div class="film-unroll">
+          <div class="film-reel">
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="wordclouds.html" style="--thumb: url('images/wordclouds.jpg')">
+                <span class="film-link-text">wordclouds</span>
+              </a>
+            </div>
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="lyrics.html" style="--thumb: url('images/lyrics.jpg')">
+                <span class="film-link-text">lyrics</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D -->
+      <div class="film-row nav-item" tabindex="0">
+        <button type="button" class="film-frame film-frame--main" onclick="toggleRow(this.parentElement)">
+          <span class="film-label">3D</span>
+        </button>
+        <div class="film-unroll">
+          <div class="film-reel">
+            <div class="film-slot">
+              <a class="film-frame film-frame--link" href="3d.html" style="--thumb: url('images/3d.jpg')">
+                <span class="film-link-text">link</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

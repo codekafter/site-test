@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sketches — Username</title>
+
+  <!-- Fonts (same as the home page) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared styles, page styles, then the two themes (same ids as index.html) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="oilpainter.css" id="theme-oilpainter" disabled>
+  <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
+</head>
+<body data-theme="bluehack">
+  <script src="theme-init.js"></script>
+
+  <main class="page page--color">
+
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Sketches</h1>
+        <p id="page-intro">Pencil and charcoal studies. Pick a frame to open one.</p>
+      </div>
+      <nav class="header-tools" aria-label="Page tools">
+        <a class="theme-circle-btn" href="index.html" aria-label="Back to home" title="Home">
+          <span class="theme-circle" aria-hidden="true">🏠︎</span>
+        </a>
+      </nav>
+    </header>
+
+    <ul class="project-grid" id="project-grid">
+
+      <!-- Left column -> expands OUTWARD LEFT -->
+      <li class="project-item expand-left" data-project="sketch-1">
+        <div class="project-frame">
+          <button type="button" class="project-trigger" aria-expanded="false" style="--thumb: url('images/sketches/scull.jpg')">
+            <span class="project-thumb" aria-hidden="true"></span>
+            <span class="project-title">Skull Warrior</span>
+            <span class="project-line">A quick pencil study of window light on a coffee cup.</span>
+          </button>
+
+          <div class="project-drawer" hidden>
+            <div class="drawer-top">
+              <h2>Skull Warrior</h2>
+              <button type="button" class="close-frame-btn" aria-label="Close Skull Warrior">✕</button>
+            </div>
+            <p class="drawer-desc">A longer description goes here: what you were drawing, why, how long it took and what you learned. Write two or three sentences, or a few short paragraphs.</p>
+
+            <h3>Tools</h3>
+            <ul class="tools-list">
+              <li>2B pencil</li>
+              <li>Charcoal</li>
+              <li>Sketchbook</li>
+            </ul>
+
+            <div class="drawer-actions">
+              <a class="action-btn action-btn--sm" href="images/sketches/scull.jpg" download>
+                <span class="emoji" aria-hidden="true">⬇️</span> Download image
+              </a>
+              <a class="action-btn action-btn--sm" href="contact.html">
+                <span class="emoji" aria-hidden="true">📧</span> Contact
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Right column -> expands OUTWARD RIGHT -->
+      <li class="project-item expand-right" data-project="sketch-2">
+        <div class="project-frame">
+          <button type="button" class="project-trigger" aria-expanded="false" style="--thumb: url('images/sketches/redbaron.jpg')">
+            <span class="project-thumb" aria-hidden="true"></span>
+            <span class="project-title">Hands</span>
+            <span class="project-line">Ten-minute studies of hands in motion.</span>
+          </button>
+
+          <div class="project-drawer" hidden>
+            <div class="drawer-top">
+              <h2>Hands</h2>
+              <button type="button" class="close-frame-btn" aria-label="Close Hands">✕</button>
+            </div>
+            <p class="drawer-desc">A longer description goes here: what you were drawing, why, how long it took and what you learned. Write two or three sentences, or a few short paragraphs.</p>
+
+            <h3>Tools</h3>
+            <ul class="tools-list">
+              <li>HB pencil</li>
+              <li>Kneaded eraser</li>
+              <li>Sketchbook</li>
+            </ul>
+
+            <div class="drawer-actions">
+              <a class="action-btn action-btn--sm" href="images/sketches/redbaron.jpg" download>
+                <span class="emoji" aria-hidden="true">⬇️</span> Download image
+              </a>
+              <a class="action-btn action-btn--sm" href="contact.html">
+                <span class="emoji" aria-hidden="true">📧</span> Contact
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Left column -> expands OUTWARD LEFT -->
+      <li class="project-item expand-left" data-project="sketch-3">
+        <div class="project-frame">
+          <button type="button" class="project-trigger" aria-expanded="false" style="--thumb: url('images/sketches/johnnyXv.jpg')">
+            <span class="project-thumb" aria-hidden="true"></span>
+            <span class="project-title">Street Corner</span>
+            <span class="project-line">A sketch of a corner café drawn on location.</span>
+          </button>
+
+          <div class="project-drawer" hidden>
+            <div class="drawer-top">
+              <h2>Street Corner</h2>
+              <button type="button" class="close-frame-btn" aria-label="Close Street Corner">✕</button>
+            </div>
+            <p class="drawer-desc">A longer description goes here: what you were drawing, why, how long it took and what you learned. Write two or three sentences, or a few short paragraphs.</p>
+
+            <h3>Tools</h3>
+            <ul class="tools-list">
+              <li>Fineliner</li>
+              <li>Pencil</li>
+              <li>Toned paper</li>
+            </ul>
+
+            <div class="drawer-actions">
+              <a class="action-btn action-btn--sm" href="images/sketches/johnnyXv.jpg" download>
+                <span class="emoji" aria-hidden="true">⬇️</span> Download image
+              </a>
+              <a class="action-btn action-btn--sm" href="contact.html">
+                <span class="emoji" aria-hidden="true">📧</span> Contact
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Right column -> expands OUTWARD RIGHT -->
+      <li class="project-item expand-right" data-project="sketch-4">
+        <div class="project-frame">
+          <button type="button" class="project-trigger" aria-expanded="false" style="--thumb: url('images/sketches/minastyrith.jpg')">
+            <span class="project-thumb" aria-hidden="true"></span>
+            <span class="project-title">Portrait Practice</span>
+            <span class="project-line">A loose portrait sketch from a reference photo.</span>
+          </button>
+
+          <div class="project-drawer" hidden>
+            <div class="drawer-top">
+              <h2>Portrait Practice</h2>
+              <button type="button" class="close-frame-btn" aria-label="Close Portrait Practice">✕</button>
+            </div>
+            <p class="drawer-desc">A longer description goes here: what you were drawing, why, how long it took and what you learned. Write two or three sentences, or a few short paragraphs.</p>
+
+            <h3>Tools</h3>
+            <ul class="tools-list">
+              <li>Charcoal</li>
+              <li>Blending stump</li>
+              <li>Drawing paper</li>
+            </ul>
+
+            <div class="drawer-actions">
+              <a class="action-btn action-btn--sm" href="images/sketches/minastyrith.jpg" download>
+                <span class="emoji" aria-hidden="true">⬇️</span> Download image
+              </a>
+              <a class="action-btn action-btn--sm" href="contact.html">
+                <span class="emoji" aria-hidden="true">📧</span> Contact
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+
+    <footer class="page-actions">
+      <a class="action-btn" href="comics.html">
+        <span class="emoji" aria-hidden="true">💬</span> Comics
+      </a>
+      <a class="action-btn" href="gouache.html">
+        <span class="emoji" aria-hidden="true">🎨</span> Gouache
+      </a>
+      <a class="action-btn" href="contact.html">
+        <span class="emoji" aria-hidden="true">📧</span> Contact
+      </a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.project-item');
+
+      function setOpen(targetItem, open) {
+        items.forEach(function (item) {
+          var shouldOpen = open && item === targetItem;
+          var trigger = item.querySelector('.project-trigger');
+          var drawer = item.querySelector('.project-drawer');
+          item.classList.toggle('is-open', shouldOpen);
+          trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+          drawer.hidden = !shouldOpen;
+        });
+      }
+
+      items.forEach(function (item) {
+        var trigger = item.querySelector('.project-trigger');
+        var closeBtn = item.querySelector('.close-frame-btn');
+
+        trigger.addEventListener('click', function () {
+          var currentlyOpen = item.classList.contains('is-open');
+          setOpen(item, !currentlyOpen);
+        });
+
+        closeBtn.addEventListener('click', function () {
+          setOpen(item, false);
+          trigger.focus();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var openItem = document.querySelector('.project-item.is-open');
+          if (openItem) {
+            setOpen(openItem, false);
+            openItem.querySelector('.project-trigger').focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

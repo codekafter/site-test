@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lyrics &amp; Poems — Username</title>
+
+  <!-- Fonts (same as the other pages) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared styles, shared page parts, lyrics styles, then the two themes -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="lyrics.css">
+  <link rel="stylesheet" href="oilpainter.css" id="theme-oilpainter" disabled>
+  <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
+</head>
+<body data-theme="bluehack">
+  <script src="theme-init.js"></script>
+
+  <main class="page">
+
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Lyrics &amp; Poems</h1>
+        <p>Verses I find inspiring or pretty.</p>
+      </div>
+      <nav class="header-tools" aria-label="Page tools">
+        <a class="theme-circle-btn" href="index.html" aria-label="Back to home" title="Home">
+          <span class="theme-circle" aria-hidden="true">🏠︎</span>
+        </a>
+      </nav>
+    </header>
+
+    <!--
+      One entry = one <article class="verse">. No dates.
+      Copy a block to add a verse. Use <br> where the line breaks go.
+      Change the label to "Poem" or "Lyrics".
+    -->
+    <div class="verse-list">
+
+      <article class="verse">
+        <span class="verse-kind">Poem</span>
+        <figure>
+          <blockquote>
+            <p>
+              I blessed our remnant fleet - <br>
+              And then consented to be wrecked <br>
+              A thousand kisses deep
+            </p>
+          </blockquote>
+          <figcaption>
+            <span class="verse-author">Leonard Coehn</span>
+            <cite class="verse-source">“A Thousand Kisses Deep”</cite>
+          </figcaption>
+        </figure>
+        <p class="verse-note"></p>
+      </article>
+
+      <article class="verse">
+        <span class="verse-kind">Lyrics</span>
+        <figure>
+          <blockquote>
+            <p>
+              Φώναζέ με Yuri, Yuri Gagarin <br>
+              Stackάρω τα λεφτά μου μέχρι το φεγγάρι
+            </p>
+          </blockquote>
+          <figcaption>
+            <span class="verse-author">Light, Trannos, Alitiz</span>
+            <cite class="verse-source">“Gagarin”</cite>
+          </figcaption>
+        </figure>
+        <p class="verse-note">I normally hate trap but this verse sparked my imagination. It paints a magnificent surreal image</p>
+      </article>
+
+      <article class="verse">
+        <span class="verse-kind">Poem</span>
+        <figure>
+          <blockquote>
+            <p>
+              'Ενα κύμα της αυτοκαταστροφικής πρόθεσης των ανθρώπων<br>
+              κι έτσι, κοιτάζουμε το παρελθόν με πολλή αγάπη <br>
+              και το μέλλον με μεγάλη προσδοκία
+            </p>
+          </blockquote>
+          <figcaption>
+            <span class="verse-author">Maria</span>
+            <cite class="verse-source"></cite>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="verse">
+        <span class="verse-kind">Lyrics</span>
+        <figure>
+          <blockquote>
+            <p>
+              Κράτα το σώου μαϊμού κράτα το σώου <br>
+              Μέσα μας όμορφα οι στριγκλιές σου ηχούν <br>
+              Ξελόγιασέ μας, ταξίδεψέ μας, ταξίδεψέ μας <br>
+              Ταξίδεψέ μας στην σπασμένη σου φλέβα <br>
+              Πότισε μ' αίμα όσους πληρώσαν να πιουν
+            </p>
+          </blockquote>
+          <figcaption>
+            <span class="verse-author">Giannis Aggelakas</span>
+            <cite class="verse-source">“Κράτα το σόου μαϊμού”</cite>
+          </figcaption>
+        </figure>
+        <p class="verse-note">Aggelakas is a true urban poet</p>
+      </article>
+
+    </div>
+
+    <footer class="page-actions">
+      <a class="action-btn" href="wordclouds.html">
+        <span class="emoji" aria-hidden="true">☁️</span> Wordclouds
+      </a>
+      <a class="action-btn" href="contact.html">
+        <span class="emoji" aria-hidden="true">📧</span> Contact
+      </a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+[hidden] {
+  display: none !important;
+}
+
+.page {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.page-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+a.theme-circle-btn {
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.action-btn--sm {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  gap: 6px;
+}
+
+.action-btn--sm .emoji {
+  font-size: 0.9rem;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border);
+  transform: translate(-2px, -2px);
+  text-shadow: none;
+  outline: none;
+}
+
+.action-btn .emoji {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* ---------- Grid & Film Frames ---------- */
+.project-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.project-item {
+  position: relative;
+  display: flex;
+}
+
+.project-frame {
+  display: flex;
+  width: 100%;
+  border: 2px solid var(--border);
+  background-color: var(--unroll-bg);
+  color: var(--text);
+  background-image:
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px),
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px);
+  background-size: 14px 6px;
+  background-position: 8px 5px, 8px calc(100% - 5px);
+  background-repeat: repeat-x;
+}
+
+.project-trigger {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 20px 15px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.project-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--border);
+  background-color: #242424;
+  background-image: var(--thumb);
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(1.15) brightness(0.8);
+  transition: filter 0.2s ease, border-color 0.2s ease;
+}
+
+.project-title {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.project-line {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+  opacity: 0.82;
+}
+
+.project-item:not(.is-open) .project-trigger:hover,
+.project-item:not(.is-open) .project-trigger:focus-visible {
+  background-color: var(--highlight-bg);
+  color: var(--highlight-text);
+  box-shadow: inset 0 0 0 2px var(--highlight-border), 0 0 14px var(--highlight-glow);
+  outline: none;
+}
+
+.project-item:not(.is-open) .project-trigger:hover .project-title,
+.project-item:not(.is-open) .project-trigger:hover .project-line,
+.project-item:not(.is-open) .project-trigger:focus-visible .project-title,
+.project-item:not(.is-open) .project-trigger:focus-visible .project-line {
+  color: var(--highlight-text);
+  opacity: 1;
+}
+
+.project-item:not(.is-open) .project-trigger:hover .project-thumb,
+.project-item:not(.is-open) .project-trigger:focus-visible .project-thumb {
+  filter: grayscale(55%) contrast(1.2) brightness(0.95);
+  border-color: var(--highlight-border);
+}
+
+/* ---------- Outward Sideways Expansion (Desktop) ---------- */
+@media (min-width: 761px) {
+  .project-item.is-open {
+    z-index: 20;
+  }
+
+  .project-item.is-open .project-frame {
+    position: relative;
+    width: calc(200% + 28px);
+    max-width: 92vw;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px var(--highlight-glow);
+  }
+
+  .project-item.is-open .project-trigger {
+    flex: 0 0 calc(50% - 14px);
+  }
+
+  /* Left-column card expands OUTWARD LEFT */
+  .project-item.expand-left.is-open .project-frame {
+    flex-direction: row-reverse;
+    margin-left: calc(-100% - 28px);
+  }
+
+  /* Right-column card expands OUTWARD RIGHT */
+  .project-item.expand-right.is-open .project-frame {
+    flex-direction: row;
+    margin-right: calc(-100% - 28px);
+  }
+}
+
+/* ---------- Drawer Inside Expanded Frame ---------- */
+.project-drawer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 12px;
+  padding: 20px;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.drawer-top h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.close-frame-btn {
+  appearance: none;
+  padding: 4px 9px;
+  background: var(--unroll-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-frame-btn:hover,
+.close-frame-btn:focus-visible {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  outline: none;
+}
+
+.drawer-desc {
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.project-drawer h3 {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.tools-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tools-list li {
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: calc(var(--radius) * 0.5);
+  text-shadow: none;
+}
+
+.drawer-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+/* ---------- Mobile: Expand Downward ---------- */
+@media (max-width: 760px) {
+  .page {
+    gap: 28px;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .project-item.is-open .project-frame {
+    flex-direction: column;
+  }
+  .page-actions .action-btn {
+    width: 100%;
+  }
+}
+

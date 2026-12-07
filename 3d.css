@@ -1,0 +1,106 @@
+/* 3D gallery page. Uses only the theme variables, so both themes work. */
+
+/* Film-style frame with perforations along the top and bottom */
+.stage {
+  width: 100%;
+  padding: 22px 15px;
+  border: 2px solid var(--border);
+  background-color: var(--unroll-bg);
+  background-image:
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px),
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px);
+  background-size: 14px 6px;
+  background-position: 8px 5px, 8px calc(100% - 5px);
+  background-repeat: repeat-x;
+}
+
+.stage-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 380px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage-screen:fullscreen {
+  aspect-ratio: auto;
+  border: none;
+}
+
+.stage-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+/* Intro card shown before entering */
+.stage-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 460px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stage-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.stage-intro h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.stage-intro p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stage-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stage-note {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .stage {
+    padding: 20px 10px;
+  }
+  .stage-screen {
+    aspect-ratio: auto;
+    height: 68vh;
+    min-height: 360px;
+  }
+  .stage-intro-actions .action-btn,
+  .stage-controls .action-btn {
+    width: 100%;
+  }
+}

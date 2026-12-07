@@ -1,0 +1,298 @@
+/* Comics & Basslines stacked layout. Uses theme variables so both themes work. */
+
+[hidden] {
+  display: none !important;
+}
+
+.media-stack {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.media-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* ---------- Film Strip Container (Cover + Left-Expanding 2 Frames) ---------- */
+.media-strip-wrap {
+  position: relative;
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header bar above the expanded frames, anchored at top-left corner */
+.teaser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.teaser-back-btn {
+  appearance: none;
+  padding: 2px 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.teaser-back-btn:hover,
+.teaser-back-btn:focus-visible {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  outline: none;
+}
+
+.teaser-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* Keep the 2 teaser frames + 1 cover frame locked on one horizontal row */
+.media-film-strip {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.teaser-frames {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+  animation: expandLeftFrames 0.22s ease-out;
+}
+
+@keyframes expandLeftFrames {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Shared film-hole frame style: Cover AND both teaser frames are identical 240px size */
+.media-cover-frame,
+.teaser-frame {
+  margin: 0;
+  flex: 0 0 240px;
+  width: 240px;
+  padding: 12px 18px;
+  border: 2px solid var(--border);
+  background-color: var(--unroll-bg);
+  background-image:
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px),
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px);
+  background-size: 6px 14px;
+  background-position: 6px 6px, calc(100% - 6px) 6px;
+  background-repeat: repeat-y;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-cover-btn {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.media-cover-btn img,
+.teaser-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  filter: saturate(1.2) contrast(1.05);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.media-cover-caption,
+.teaser-frame figcaption {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+}
+
+.media-cover-btn:hover img,
+.media-cover-btn:focus-visible img {
+  border-color: var(--highlight-border);
+  box-shadow: 0 0 12px var(--highlight-glow);
+}
+
+.media-cover-btn:hover .media-cover-caption,
+.media-cover-btn:focus-visible .media-cover-caption {
+  color: var(--highlight-text);
+  background: var(--highlight-bg);
+}
+
+.media-cover-btn:focus-visible {
+  outline: none;
+}
+
+/* Desktop: shoot the 2 equal frames outward to the LEFT without wrapping */
+@media (min-width: 901px) {
+  .media-row.is-open .media-strip-wrap {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+    margin-left: -508px;
+  }
+
+  .media-row.is-open .media-cover-frame,
+  .media-row.is-open .teaser-frame {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+
+  .media-row.is-open .media-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* ---------- Open Right-Side Text (NO border or box frame) ---------- */
+.media-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.media-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.media-author,
+.media-illustrator {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.media-date {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.media-abstract {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.media-footer {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Responsive / Mobile ---------- */
+@media (max-width: 900px) {
+  .media-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .media-strip-wrap {
+    flex: none;
+    width: 100%;
+    margin-left: 0;
+  }
+  .media-film-strip {
+    flex-wrap: wrap;
+  }
+  .teaser-frames {
+    flex-wrap: wrap;
+  }
+  .media-cover-frame,
+  .teaser-frame {
+    flex: 1 1 200px;
+    width: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .media-cover-frame,
+  .teaser-frame {
+    flex: 1 1 100%;
+  }
+  .media-cover-btn img,
+  .teaser-frame img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teaser-frames,
+  .media-cover-btn img,
+  .teaser-back-btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+/*jndfjf */
+.media-cover-box {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.media-cover-box img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  filter: saturate(1.2) contrast(1.05);
+}
+
+.media-cover-box .media-cover-caption {
+  cursor: default;
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications — Username</title>
+
+  <!-- Fonts (same as the other pages) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared styles, shared page parts, certification styles, then the two themes -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="certification.css">
+  <link rel="stylesheet" href="oilpainter.css" id="theme-oilpainter" disabled>
+  <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
+</head>
+<body data-theme="bluehack">
+  <script src="theme-init.js"></script>
+
+  <main class="page">
+
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Certifications</h1>
+        <p>Credentials I've earned, and the ones I'm working on.</p>
+      </div>
+      <nav class="header-tools" aria-label="Page tools">
+        <a class="theme-circle-btn" href="index.html" aria-label="Back to home" title="Home">
+          <span class="theme-circle" aria-hidden="true">🏠︎</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Newest first. Copy one <li> block to add a certification. -->
+    <ul class="cert-list">
+
+      <li class="cert-card">
+        <div class="cert-badge" aria-hidden="true">🏅</div>
+        <div class="cert-main">
+          <div class="cert-head">
+            <h2>Certification Name</h2>
+            <span class="cert-status">Active</span>
+          </div>
+          <p class="cert-issuer">Issuing Organization</p>
+          <dl class="cert-meta">
+            <div><dt>Issued</dt><dd>Mar 2026</dd></div>
+            <div><dt>Expires</dt><dd>Mar 2029</dd></div>
+            <div><dt>Credential ID</dt><dd>ABC-123-XYZ</dd></div>
+          </dl>
+          <p class="cert-skills">Skills: cloud basics, security, networking</p>
+        </div>
+        <a class="action-btn cert-verify" href="https://example.com/verify/ABC-123-XYZ" target="_blank" rel="noopener">
+          <span class="emoji" aria-hidden="true">🔗</span> Verify
+        </a>
+      </li>
+
+      <li class="cert-card">
+        <div class="cert-badge" aria-hidden="true">🎓</div>
+        <div class="cert-main">
+          <div class="cert-head">
+            <h2>Certification Name</h2>
+            <span class="cert-status">Active</span>
+          </div>
+          <p class="cert-issuer">Issuing Organization</p>
+          <dl class="cert-meta">
+            <div><dt>Issued</dt><dd>Nov 2025</dd></div>
+            <div><dt>Expires</dt><dd>No expiry</dd></div>
+            <div><dt>Credential ID</dt><dd>DEF-456-UVW</dd></div>
+          </dl>
+          <p class="cert-skills">Skills: Linux, scripting, system administration</p>
+        </div>
+        <a class="action-btn cert-verify" href="https://example.com/verify/DEF-456-UVW" target="_blank" rel="noopener">
+          <span class="emoji" aria-hidden="true">🔗</span> Verify
+        </a>
+      </li>
+
+      <li class="cert-card">
+        <div class="cert-badge" aria-hidden="true">🧪</div>
+        <div class="cert-main">
+          <div class="cert-head">
+            <h2>The Complete Quality Assurance Course- Learn QA from Scratch</h2>
+            <span class="cert-status">Active</span>
+          </div>
+          <p class="cert-issuer">Udemy</p>
+          <dl class="cert-meta">
+            <div><dt>Issued</dt><dd>Dec 2025</dd></div>
+          </dl>
+          <p class="cert-skills">Skills: QA Automation, REST API Testing, SDLC, Agile, JIRA</p>
+        </div>
+        <a class="action-btn cert-verify" href="https://www.udemy.com/certificate/UC-9883ce45-de1b-45e1-bf09-2db057fe3f60/" target="_blank" rel="noopener">
+          <span class="emoji" aria-hidden="true">🔗</span> Verify
+        </a>
+      </li>
+
+      <li class="cert-card cert-card--progress">
+        <div class="cert-badge" aria-hidden="true">📚</div>
+        <div class="cert-main">
+          <div class="cert-head">
+            <h2>Certification Name</h2>
+            <span class="cert-status">In progress</span>
+          </div>
+          <p class="cert-issuer">Issuing Organization</p>
+          <dl class="cert-meta">
+            <div><dt>Started</dt><dd>Oct 2026</dd></div>
+            <div><dt>Target</dt><dd>Q1 2027</dd></div>
+          </dl>
+          <p class="cert-skills">Skills: containers, orchestration</p>
+        </div>
+      </li>
+
+    </ul>
+
+    <footer class="page-actions">
+      <a class="action-btn" href="projects.html">
+        <span class="emoji" aria-hidden="true">📁</span> Projects
+      </a>
+      <a class="action-btn" href="contact.html">
+        <span class="emoji" aria-hidden="true">📧</span> Contact
+      </a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

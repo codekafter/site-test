@@ -1,0 +1,98 @@
+/* Lyrics & poems page: a simple blog-style feed, no dates. Uses only theme variables. */
+
+.verse-list {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.verse {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Thin divider between entries */
+.verse:not(:last-child)::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 28px;
+  background: var(--border);
+  opacity: 0.25;
+}
+
+.verse-kind {
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: calc(var(--radius) * 0.5);
+  text-shadow: none;
+}
+
+.verse figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.verse blockquote {
+  position: relative;
+  margin: 0;
+  padding-left: 22px;
+  border-left: 4px solid var(--border);
+}
+
+.verse blockquote p {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+}
+
+.verse figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-left: 26px;
+  font-size: 0.9rem;
+}
+
+.verse figcaption::before {
+  content: "—";
+  color: var(--muted);
+}
+
+.verse-author {
+  font-weight: 700;
+}
+
+.verse-source {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.verse-note {
+  padding-left: 26px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .verse-list {
+    gap: 36px;
+  }
+  .verse blockquote p {
+    font-size: 1.12rem;
+  }
+}

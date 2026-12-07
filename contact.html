@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Username</title>
+
+  <!-- Fonts (same as the other pages) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared styles, shared page parts, contact form styles, then the two themes -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="oilpainter.css" id="theme-oilpainter" disabled>
+  <link rel="stylesheet" href="bluehack.css" id="theme-bluehack">
+</head>
+<body data-theme="bluehack">
+  <script src="theme-init.js"></script>
+
+  <main class="page">
+
+    <header class="page-header">
+      <div class="page-title">
+        <h1>Contact</h1>
+        <p>Send me a message and I'll get back to you.</p>
+      </div>
+      <nav class="header-tools" aria-label="Page tools">
+        <a class="theme-circle-btn" href="index.html" aria-label="Back to home" title="Home">
+          <span class="theme-circle" aria-hidden="true">🏠︎</span>
+        </a>
+      </nav>
+    </header>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" name="name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="cf-email">Your email</label>
+        <input type="email" id="cf-email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="cf-subject">Subject</label>
+        <input type="text" id="cf-subject" name="subject">
+      </div>
+
+      <div class="field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="7" required></textarea>
+      </div>
+
+      <!-- Spam trap: real people never see or fill this -->
+      <div class="hp" aria-hidden="true">
+        <label for="cf-website">Leave this empty</label>
+        <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="action-btn" id="cf-send">
+          <span class="emoji" aria-hidden="true">✉️</span> Send message
+        </button>
+        <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <footer class="page-actions">
+      <a class="action-btn" href="projects.html">
+        <span class="emoji" aria-hidden="true">⬅️</span> Projects
+      </a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // ---- CONFIG: set these two values ----
+    var CONTACT_EMAIL = 'you@example.com';  // where messages should arrive (used by the fallback)
+    var FORM_ENDPOINT = '';                 // e.g. 'https://formspree.io/f/xxxxxxxx' (leave empty for the fallback)
+    // --------------------------------------
+
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('cf-status');
+      var sendBtn = document.getElementById('cf-send');
+
+      function say(text, isError) {
+        status.textContent = text;
+        status.classList.toggle('is-error', !!isError);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        say('');
+
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var subject = form.subject.value.trim() || 'Message from your website';
+        var message = form.message.value.trim();
+
+        if (!name || !email || !message) {
+          say('Please fill in your name, email and message.', true);
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          say('That email address does not look right.', true);
+          return;
+        }
+
+        // Bots fill the hidden field: pretend it worked and do nothing
+        if (form.website.value) {
+          say('Thanks! Your message was sent.');
+          form.reset();
+          return;
+        }
+
+        // Fallback: no form service configured, so open the visitor's email app
+        if (!FORM_ENDPOINT) {
+          var body = message + '\n\n— ' + name + ' (' + email + ')';
+          window.location.href = 'mailto:' + CONTACT_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+          say('Opening your email app…');
+          return;
+        }
+
+        // Form service (e.g. Formspree): sends the email for you
+        sendBtn.disabled = true;
+        say('Sending…');
+        fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, subject: subject, message: message })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Request failed');
+            say('Thanks! Your message was sent.');
+            form.reset();
+          })
+          .catch(function () {
+            say('Something went wrong. Please try again, or email ' + CONTACT_EMAIL + ' directly.', true);
+          })
+          .then(function () { sendBtn.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Θέμα oilpainter: Απαλό πράσινο μέντας/φασκόμηλου με βαθύ κόκκινο/βύσσινο & καμπύλες γραμμές */
+body[data-theme="oilpainter"] {
+  --bg: #dce8e0;
+  --surface: #edf4ef;
+  --text: #5e1627;
+  --muted: #7c2d40;
+  --border: #5e1627;
+  --accent: #c5d8cc;
+  --highlight-border: #8c5228;
+  --highlight-bg: #e7d4be;
+  --highlight-text: #3a1a08;
+  --highlight-glow: rgba(140, 82, 40, 0.28);
+  --unroll-bg: #d9e6dd;
+  --hole-color: #6e7872;
+  --badge-bg: #5e1627;
+  --badge-text: #edf4ef;
+  --radius: 22px;
+  --shadow-offset: 5px;
+  --font-main: 'Comic Neue', 'Courier Prime', 'Bradley Hand', cursive, monospace;
+  --text-glow: none;
+}
+
+/* Home filmstrip frames & toggle button */
+body[data-theme="oilpainter"] .film-frame {
+  border-radius: 14px;
+}
+
+body[data-theme="oilpainter"] .film-row:nth-child(odd) .film-frame--main {
+  border-top-left-radius: 24px;
+  border-bottom-left-radius: 24px;
+}
+
+body[data-theme="oilpainter"] .film-row:nth-child(even) .film-frame--main {
+  border-radius: 20px;
+}
+
+body[data-theme="oilpainter"] .theme-circle-btn {
+  background: #edf4ef;
+  box-shadow: 0 4px 12px rgba(94, 22, 39, 0.14);
+}
+
+/* Projects page frames, triggers, thumbnails & hover highlight */
+body[data-theme="oilpainter"] .project-frame {
+  border-radius: 18px;
+}
+
+body[data-theme="oilpainter"] .project-trigger {
+  border-radius: 16px;
+}
+
+body[data-theme="oilpainter"] .project-thumb {
+  border-radius: 12px;
+}
+
+body[data-theme="oilpainter"] .project-item:not(.is-open) .project-trigger:hover,
+body[data-theme="oilpainter"] .project-item:not(.is-open) .project-trigger:focus-visible {
+  border-radius: 16px;
+}
+
+/* Comics & Basslines frames, images & caption highlights */
+body[data-theme="oilpainter"] .media-cover-frame,
+body[data-theme="oilpainter"] .teaser-frame {
+  border-radius: 18px;
+}
+
+body[data-theme="oilpainter"] .media-cover-btn,
+body[data-theme="oilpainter"] .media-cover-box {
+  border-radius: 14px;
+}
+
+body[data-theme="oilpainter"] .media-cover-btn img,
+body[data-theme="oilpainter"] .teaser-frame img,
+body[data-theme="oilpainter"] .media-cover-box img {
+  border-radius: 12px;
+}
+
+body[data-theme="oilpainter"] .media-cover-caption,
+body[data-theme="oilpainter"] .teaser-frame figcaption {
+  border-radius: 10px;
+  padding: 2px 8px;
+}

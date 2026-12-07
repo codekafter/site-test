@@ -1,0 +1,74 @@
+/* Basslines page. Uses only the theme variables, so both themes work. */
+
+.bass-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+/* Film-style frame with perforations on the left and right */
+.bass-frame {
+  margin: 0;
+  flex: 0 1 380px;
+  max-width: 100%;
+  padding: 15px 22px;
+  border: 2px solid var(--border);
+  background-color: var(--unroll-bg);
+  background-image:
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px),
+    radial-gradient(circle, var(--hole-color) 2.2px, transparent 2.6px);
+  background-size: 6px 14px;
+  background-position: 6px 6px, calc(100% - 6px) 6px;
+  background-repeat: repeat-y;
+}
+
+.bass-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--border);
+}
+
+.bass-frame figcaption {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.bass-text {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.bass-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.bass-text .bass-soon {
+  align-self: flex-start;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: calc(var(--radius) * 0.5);
+  text-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .bass-section {
+    gap: 24px;
+  }
+  .bass-frame {
+    flex-basis: 100%;
+  }
+}
